@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>吞食天地 · 素材预览画廊</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #141a16;
+    color: #f4ead0;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    padding: 24px;
+  }
+  h1 {
+    text-align: center;
+    color: #ffe7a0;
+    font-size: 22px;
+    margin-bottom: 6px;
+    letter-spacing: 4px;
+  }
+  .sub {
+    text-align: center;
+    color: #8a9a8a;
+    font-size: 13px;
+    margin-bottom: 22px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .card {
+    background: #1e2721;
+    border: 1px solid #3a4a3e;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.5); }
+  .card img {
+    width: 100%;
+    display: block;
+    background: #111;
+    image-rendering: pixelated;
+  }
+  .card .name {
+    padding: 8px 10px;
+    font-size: 13px;
+    color: #ffe7a0;
+    border-top: 1px solid #2a362c;
+  }
+  .card .path {
+    padding: 0 10px 8px;
+    font-size: 11px;
+    color: #7a8a7a;
+    word-break: break-all;
+  }
+  /* 灯箱 */
+  #lightbox {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    cursor: zoom-out;
+  }
+  #lightbox.show { display: flex; }
+  #lightbox img {
+    max-width: 92vw;
+    max-height: 92vh;
+    image-rendering: pixelated;
+    border: 2px solid #3a4a3e;
+    border-radius: 4px;
+  }
+  #lightbox .caption {
+    position: absolute;
+    bottom: 18px; left: 0; right: 0;
+    text-align: center;
+    color: #ffe7a0;
+    font-size: 14px;
+    text-shadow: 0 1px 4px #000;
+  }
+  #lightbox .path {
+    position: absolute;
+    bottom: 44px; left: 0; right: 0;
+    text-align: center;
+    color: #8a9a8a;
+    font-size: 12px;
+    font-family: Consolas, monospace;
+  }
+</style>
+</head>
+<body>
+  <h1>吞食天地 · 素材预览画廊</h1>
+  <div class="sub">点击任意图片放大查看 · 像素图已开启最邻近缩放保持锐利</div>
+  <div class="grid" id="grid"></div>
+
+  <div id="lightbox">
+    <img id="lb-img" src="" alt="">
+    <div class="caption" id="lb-caption"></div>
+    <div class="path" id="lb-path"></div>
+  </div>
+
+<script>
+const items = [
+  { src: "hero-model-preview-final.png",  name: "武将战斗模型预览（董卓/曹操/袁绍/华雄）" },
+  { src: "hero-model-preview.png",        name: "三武将预览（董卓/袁绍/华雄 初版）" },
+  { src: "liubei-character-card.png",     name: "刘备武将资料卡（数值取自原版表）" },
+  { src: "liubei-3way-compare.png",       name: "刘备三方对比（爱给网 / FC原版 / AI）" },
+  { src: "caocao-style-compare.png",      name: "曹操与刘关张风格对比" },
+];
+
+const grid = document.getElementById('grid');
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lb-img');
+const lbCaption = document.getElementById('lb-caption');
+const lbPath = document.getElementById('lb-path');
+
+items.forEach((it, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <img src="${it.src}" alt="${it.name}" loading="lazy">
+    <div class="name">${i+1}. ${it.name}</div>
+    <div class="path">docs/${it.src}</div>`;
+  card.addEventListener('click', () => {
+    lbImg.src = it.src;
+    lbCaption.textContent = `${i+1}. ${it.name}`;
+    lbPath.textContent = `真实路径: E:\\AI\\tun-si-sky\\docs\\${it.src}`;
+    lb.classList.add('show');
+  });
+  grid.appendChild(card);
+});
+
+lb.addEventListener('click', () => lb.classList.remove('show'));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('show'); });
+</script>
+</body>
+</html>
